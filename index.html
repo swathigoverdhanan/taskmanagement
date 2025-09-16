@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+</head>
+<body>
+  <h2>Expense Tracker</h2>
+
+  <label>Salary Credited: </label>
+  <input type="number" id="salary" value="10000"><br><br>
+
+  <label>Food Expense: </label>
+  <input type="number" id="food"><br><br>
+
+  <label>Cloth Expense: </label>
+  <input type="number" id="cloth"><br><br>
+
+  <label>Travel Expense: </label>
+  <input type="number" id="travel"><br><br>
+
+  <label>Miscellaneous Expense: </label>
+  <input type="number" id="misc"><br><br>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculate() {
+      // Get values from inputs
+      let salary = Number(document.getElementById("salary").value);
+      let food = Number(document.getElementById("food").value);
+      let cloth = Number(document.getElementById("cloth").value);
+      let travel = Number(document.getElementById("travel").value);
+      let misc = Number(document.getElementById("misc").value);
+
+      // Total expenses
+      let totalExpense = food + cloth + travel + misc;
+
+      // Check balance
+      let result = "<b>Total Expense:</b> " + totalExpense + "<br>";
+
+      if (totalExpense <= salary) {
+        result += "<b>Remaining Balance:</b> " + (salary - totalExpense);
+      } else {
+        result += "<b style='color:red;'>⚠ Alert: You are overspending!</b>";
+      }
+
+      document.getElementById("result").innerHTML = result;
+    }
+  </script>
+</body>
+</html>
